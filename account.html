@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Регистрация и вход в аккаунт MoonLight">
+  <title>Аккаунт — MoonLight</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="header">
+        <a class="logo" href="index.html"><img class="logo-moon" data-theme-moon data-light-src="images/moonlight-moon-dark.png" data-dark-src="images/moonlight-moon-light.png" src="images/moonlight-moon-dark.png" alt="Чёрная луна"><span class="logo-name">Moon<span>Light</span></span></a>
+        <div class="headlinks"><a href="catalog.html">Каталог</a><a href="cart.html">🛒 Корзина</a><button class="theme-toggle secondary" type="button" data-theme-toggle aria-pressed="false">☾ Тёмная тема</button></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="account-panel">
+      <h1>Аккаунт MoonLight</h1>
+      <div id="account-content" aria-live="polite">
+        <p>Загрузка...</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">MoonLight — демонстрационный магазин.</div></footer>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="account.js"></script>
+</body>
+</html>

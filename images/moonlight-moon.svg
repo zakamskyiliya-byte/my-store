@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <radialGradient id="moon" cx="38%" cy="32%" r="72%">
+      <stop stop-color="#fff"/>
+      <stop offset=".72" stop-color="#f0f3ff"/>
+      <stop offset="1" stop-color="#cbd5ee"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <circle cx="110" cy="110" r="77" fill="#dbe5ff" opacity=".55" filter="url(#glow)"/>
+  <circle cx="110" cy="110" r="68" fill="url(#moon)"/>
+  <g fill="#c4cce1" opacity=".42">
+    <circle cx="83" cy="82" r="11"/>
+    <circle cx="137" cy="77" r="7"/>
+    <circle cx="151" cy="119" r="13"/>
+    <circle cx="103" cy="137" r="16"/>
+    <circle cx="72" cy="120" r="6"/>
+  </g>
+  <g fill="#fff" opacity=".42">
+    <circle cx="80" cy="78" r="7"/>
+    <circle cx="134" cy="73" r="4"/>
+    <circle cx="147" cy="115" r="8"/>
+    <circle cx="99" cy="132" r="10"/>
+  </g>
+</svg>

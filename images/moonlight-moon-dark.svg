@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <radialGradient id="surface" cx="34%" cy="28%" r="76%">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#e7e7e7"/>
+      <stop offset=".82" stop-color="#b9b9b9"/>
+      <stop offset="1" stop-color="#777"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="30%" y1="20%" x2="83%" y2="83%">
+      <stop stop-color="#111" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#111" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="crater">
+      <stop offset=".55" stop-color="#555" stop-opacity=".17"/>
+      <stop offset=".82" stop-color="#333" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="disc"><circle cx="110" cy="110" r="68"/></clipPath>
+  </defs>
+  <circle cx="110" cy="110" r="77" fill="#111" opacity=".22" filter="url(#glow)"/>
+  <circle cx="110" cy="110" r="68" fill="url(#surface)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="110" cy="110" r="68" fill="url(#shade)"/>
+    <g fill="url(#crater)">
+      <circle cx="80" cy="78" r="13"/>
+      <circle cx="132" cy="73" r="8"/>
+      <circle cx="151" cy="113" r="16"/>
+      <circle cx="101" cy="133" r="19"/>
+      <circle cx="69" cy="119" r="8"/>
+      <circle cx="125" cy="157" r="7"/>
+      <circle cx="103" cy="99" r="6"/>
+      <circle cx="164" cy="86" r="5"/>
+      <circle cx="77" cy="151" r="5"/>
+    </g>
+    <g fill="#111" opacity=".09">
+      <circle cx="88" cy="94" r="3"/>
+      <circle cx="143" cy="92" r="4"/>
+      <circle cx="119" cy="116" r="3"/>
+      <circle cx="89" cy="119" r="4"/>
+      <circle cx="137" cy="143" r="3"/>
+      <circle cx="108" cy="164" r="4"/>
+    </g>
+    <path d="M56 94a57 57 0 0 1 77-46" stroke="#fff" stroke-opacity=".62" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <circle cx="110" cy="110" r="67.5" stroke="#555" stroke-opacity=".22"/>
+</svg>

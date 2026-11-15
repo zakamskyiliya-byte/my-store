@@ -1,4 +1,4 @@
-/* Основной скрипт TechStore. Поддерживает поле image в products.js. */
+/* Основной скрипт MoonLight. Поддерживает поле image в products.js. */
 const $ = (selector, root = document) => root.querySelector(selector);
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
 const iconMap = {laptop:'💻', monitor:'🖥️', mouse:'🖱️', Mouse:'🖱️', keyboard:'⌨️', headphones:'🎧', mic:'🎙️', camera:'📷', drive:'💾', console:'🎮', router:'📶', tablet:'📱'};
@@ -49,24 +49,42 @@ function showToast(message) {
   window.__toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
 }
 function productVisual(product, detail = false) {
-  // Если у товара указано image, показываем именно эту фотографию.
-  if (product.image) {
-    return `<img src="${product.image}" alt="${escapeHtml(product.name)}" class="${detail ? 'product-photo product-photo-detail' : 'product-photo'}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="product-fallback" style="display:none">${iconMap[product.icon] || '📦'}</span>`;
+  const image = (Array.isArray(product.images) && product.images.length ? product.images[0] : product.image);
+  if (image) {
+    return `<img ${detail ? 'id="product-main-image"' : ''} src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" class="${detail ? 'product-photo product-photo-detail' : 'product-photo'}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="product-fallback" style="display:none">${iconMap[product.icon] || '📦'}</span>`;
   }
   return `<span class="product-fallback">${iconMap[product.icon] || '📦'}</span>`;
+}
+function productGallery(product) {
+  const images = Array.isArray(product.images) && product.images.length ? product.images : product.image ? [product.image] : [];
+  if (images.length < 2) return '';
+  return `<div class="detail-thumbnails" aria-label="Фотографии товара">${images.map((image, index) => `<button class="detail-thumbnail${index === 0 ? ' selected' : ''}" type="button" data-image="${escapeHtml(image)}" aria-label="Показать фото ${index + 1}" aria-pressed="${index === 0}" onclick="selectProductImage(this)"><img src="${escapeHtml(image)}" alt=""></button>`).join('')}</div>`;
+}
+function selectProductImage(button) {
+  const gallery = button.closest('.product-gallery');
+  const mainImage = gallery && $('#product-main-image', gallery);
+  if (!mainImage) return;
+  mainImage.src = button.dataset.image;
+  mainImage.style.display = '';
+  mainImage.nextElementSibling.style.display = 'none';
+  gallery.querySelectorAll('.detail-thumbnail').forEach(thumbnail => {
+    const selected = thumbnail === button;
+    thumbnail.classList.toggle('selected', selected);
+    thumbnail.setAttribute('aria-pressed', String(selected));
+  });
 }
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 function header() {
   return `<header class="top"><div class="wrap"><div class="header">
-    <a class="logo" href="index.html"><span>Tech</span>Store</a>
+    <a class="logo" href="index.html"><img class="logo-moon" data-theme-moon data-light-src="images/moonlight-moon-dark.png" data-dark-src="images/moonlight-moon-light.png" src="images/moonlight-moon-dark.png" alt="Чёрная луна"><span class="logo-name">Moon<span>Light</span></span></a>
     <form class="search" id="search-form"><span>⌕</span><input id="search-input" placeholder="Поиск товаров..." aria-label="Поиск товаров"><button class="secondary" type="submit">Найти</button></form>
-    <div class="headlinks"><a href="catalog.html">Каталог</a><a href="cart.html">🛒 Корзина <b data-cart-count>0</b></a></div>
+    <div class="headlinks"><a href="catalog.html">Каталог</a><a class="account-link" href="account.html">Войти</a><a href="cart.html">🛒 Корзина <b data-cart-count>0</b></a><button class="theme-toggle secondary" type="button" data-theme-toggle aria-pressed="false">☾ Тёмная тема</button></div>
   </div><nav class="nav"><a class="all" href="catalog.html">☰ Все категории</a>${allCategories.slice(0,5).map(c=>`<a href="catalog.html?category=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`).join('')}</nav></div></header>`;
 }
 function footer() {
-  return `<footer class="footer"><div class="wrap">🛡️ Гарантия на товары　　🚚 Доставка　　💳 Удобная оплата<br><small>TechStore — демонстрационный магазин. Реальные платежи не выполняются.</small></div></footer>`;
+  return `<footer class="footer"><div class="wrap">🛡️ Гарантия на товары　　🚚 Доставка　　💳 Удобная оплата<br><small>MoonLight — демонстрационный магазин. Реальные платежи не выполняются.</small></div></footer>`;
 }
 function productCard(p) {
   return `<article class="product-card"><a href="product.html?id=${encodeURIComponent(p.id)}"><div class="product-image">${productVisual(p)}</div><div class="product-name">${escapeHtml(p.name)}</div></a>
@@ -77,7 +95,7 @@ function productCard(p) {
 function homePage() {
   const popular = PRODUCTS.filter(p => p.popular).slice(0, 8);
   const categoryIcons = {'Ноутбуки':'💻','Мониторы':'🖥️','Мыши':'🖱️','Клавиатуры':'⌨️','Наушники':'🎧','Аксессуары':'📷','Микрофоны':'🎙️','Накопители':'💾','Игровые консоли':'🎮','Сетевое оборудование':'📶','Планшеты':'📱'};
-  return `<main class="wrap"><section class="hero" style="margin-top:24px"><div><h1>Техника для работы и игр</h1><p>Компьютеры, игровые устройства и полезные аксессуары.</p><a class="btn" href="catalog.html">Перейти в каталог →</a></div><div class="hero-art">💻</div></section>
+  return `<main class="wrap"><section class="hero" style="margin-top:24px"><div><h1>Техника в свете MoonLight</h1><p>Компьютеры, игровые устройства и полезные аксессуары.</p><a class="btn" href="catalog.html">Перейти в каталог →</a></div><img class="hero-art" data-theme-moon data-light-src="images/moonlight-moon-dark.png" data-dark-src="images/moonlight-moon-light.png" src="images/moonlight-moon-dark.png" alt="Чёрная луна"></section>
     <section class="section"><div class="section-title"><h2>Категории</h2><a href="catalog.html">Все товары →</a></div><div class="categories">${allCategories.map(c=>`<a class="category" href="catalog.html?category=${encodeURIComponent(c)}"><span class="emoji">${categoryIcons[c] || '📦'}</span>${escapeHtml(c)}</a>`).join('')}</div></section>
     <section class="section"><div class="section-title"><h2>Популярные товары</h2><a href="catalog.html">Смотреть все →</a></div><div class="grid">${popular.map(productCard).join('')}</div></section></main>`;
 }
@@ -102,7 +120,7 @@ function productPage() {
   const id = new URLSearchParams(location.search).get('id');
   const p = PRODUCTS.find(item => item.id === id);
   if (!p) return `<main class="wrap section"><div class="empty"><h2>Товар не найден</h2><a class="btn" href="catalog.html">Вернуться в каталог</a></div></main>`;
-  return `<main class="wrap"><div class="breadcrumbs"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / ${escapeHtml(p.name)}</div><section class="product-detail"><div class="detail-image">${productVisual(p, true)}</div><div class="detail-box">${p.badge?`<span class="pill">${escapeHtml(p.badge)}</span>`:''}<h1>${escapeHtml(p.name)}</h1><div class="rating">⭐ ${p.rating || '—'} · ${p.reviews || 0} отзывов</div><div class="detail-price">${money(p.price)} ${p.oldPrice?`<del class="muted" style="font-size:18px;font-weight:400">${money(p.oldPrice)}</del>`:''}</div><p>${escapeHtml(p.description || '')}</p><p class="muted">Категория: ${escapeHtml(p.category)}</p><button class="btn" onclick="addToCart('${p.id}')">Добавить в корзину</button> <a class="btn secondary" href="cart.html">В корзину →</a>
+  return `<main class="wrap"><div class="breadcrumbs"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / ${escapeHtml(p.name)}</div><section class="product-detail"><div class="product-gallery"><div class="detail-image">${productVisual(p, true)}</div>${productGallery(p)}</div><div class="detail-box">${p.badge?`<span class="pill">${escapeHtml(p.badge)}</span>`:''}<h1>${escapeHtml(p.name)}</h1><div class="rating">⭐ ${p.rating || '—'} · ${p.reviews || 0} отзывов</div><div class="detail-price">${money(p.price)} ${p.oldPrice?`<del class="muted" style="font-size:18px;font-weight:400">${money(p.oldPrice)}</del>`:''}</div><p>${escapeHtml(p.description || '')}</p><p class="muted">Категория: ${escapeHtml(p.category)}</p><button class="btn" onclick="addToCart('${p.id}')">Добавить в корзину</button> <a class="btn secondary" href="cart.html">В корзину →</a>
   ${p.specs?.length?`<hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><h3>Характеристики</h3><ul>${p.specs.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ul>`:''}</div></section></main>`;
 }
 function cartPage() {
